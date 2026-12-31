@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import { CompactTaskList } from '@/features/tasks/components/compact-task-list'
 import { GoalsSidebarMobile } from '@/features/tasks/components/goals-sidebar/goals-sidebar-mobile'
@@ -10,6 +10,7 @@ import { TasksFilters } from '@/features/tasks/components/tasks-filters'
 import { Goal, Task } from '@/features/tasks/utils/types'
 import { PanelLeft, Plus, SlidersHorizontal } from 'lucide-react'
 
+import { useLocalStorage } from '@/hooks/use-local-storage'
 import { cn } from '@/lib/utils'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { GoalSlotSpinner } from '@/components/goalslot-logo'
@@ -118,9 +119,11 @@ export function TasksView({
   canCreate = true,
   cardOptions,
 }: TasksViewProps) {
-  const [viewMode, setViewMode] = useState<'board' | 'list'>('board')
+  const [storedViewMode, setViewMode, isViewModeReady] = useLocalStorage<string>('goalslot.tasks.view', 'board')
+  const viewMode = storedViewMode === 'list' ? 'list' : 'board'
 
-  if (isLoading) {
+  // Wait for the saved view so a List user never sees Board first.
+  if (isLoading || !isViewModeReady) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <GoalSlotSpinner size="md" />

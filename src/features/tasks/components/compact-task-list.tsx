@@ -165,14 +165,14 @@ function StatusGroupedTaskList({
 
   if (tasks.length === 0) {
     return (
-      <div className="px-1 md:-ml-[3px] md:px-0">
+      <div className="px-4 sm:px-5">
         <div className="rounded-xl border border-zinc-200 bg-white p-3 p-4 text-center font-mono text-sm text-gray-600 shadow-sm">No tasks found</div>
       </div>
     )
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 md:-ml-[3px] md:px-0">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 sm:px-5">
       <DndContext
         sensors={sensors}
         collisionDetection={rectIntersection}
